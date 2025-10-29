@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="logo-container">
+      <img src="images/Logo.png" class="logo" alt="Logo"></img>
+      <span class="logo-text">BookHaven</span>
+    </div>
+    <nav class="navbar">
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="aboutUs.html">About Us</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+    </nav>
+
+    <div class="bookhaven-contact-wrapper">
+        <h1 class="bookhaven-heading">Contact Us</h1>
+        
+        <p class="bookhaven-text">
+        We’d love to hear from you! Whether you have a question about your order, need a book recommendation, or just want to say hello, feel free to reach out.
+        </p>
+
+        <form class="bookhaven-contact-form" action="#" method="POST">
+        <label for="name" class="bookhaven-label">Name</label>
+        <input type="text" id="name" name="name" class="bookhaven-input" required />
+
+        <label for="email" class="bookhaven-label">Email</label>
+        <input type="email" id="email" name="email" class="bookhaven-input" required />
+
+        <label for="message" class="bookhaven-label">Message</label>
+        <textarea id="message" name="message" rows="6" class="bookhaven-textarea" required></textarea>
+
+        <button type="submit" class="message-button">Send Message</button>
+        </form>
+
+        <p class="bookhaven-text">
+        Or email us directly at: <a href="mailto:support@bookhaven.com" class="bookhaven-link">support@bookhaven.com</a>
+        </p>
+    </div>
+    <button id="contrastToggle" class="bookhaven-button" style="margin-left: 16px;">
+      Enable High Contrast
+    </button>
+</body>
+
+<script src="Javascript/index.js"></script>
+</html>

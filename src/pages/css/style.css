@@ -1,0 +1,681 @@
+:root {
+  --bg-color: #FAF9F6;
+  --text-color: #2e2e2e;
+  --header-bg: #5c3c22;
+  --nav-bg: #5c3c22;
+  --link-color: white;
+  --link-hover: #ddd;
+  --button-bg: #5c3c22;
+  --button-text: white;
+  --hover-bg: #246B45;
+  --card-bg: #ffffff;
+  --brand-color: #7a4e2e;
+}
+
+/* All pages */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    padding-top: 200px; /* header + navbar combined height */
+    box-sizing: border-box;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+
+  /* Logo/Header */
+  .logo{
+    padding-top: 2px;
+    height: 60px;
+  }
+
+  .logo-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--header-bg);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    z-index: 999;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .logo-text {
+    font-size: 3rem; /* Adjust size as needed */
+    font-family: 'Georgia', serif;
+    color: white;
+  }
+
+  /* Navbar */
+  .navbar {
+    position: fixed;
+    top: 62px; /* Matches header height */
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background-color: var(--header-bg);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Nav Links */
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--link-color);
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.3s ease;
+    position: relative;
+    font-size: 18px;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: #fff;
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--link-hover);
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  /* Contrast Button */
+  .bookhaven-button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 10000; /* ensure it stays above other content */
+    padding-bottom: 10px;
+  }
+
+  .bookhaven-button:hover {
+    background-color: orange;
+  }
+
+
+
+  /* Search */
+  .search-form {
+    display: flex;
+    gap: 8px;
+    padding-left: 30px;
+    
+  }
+
+  .search-input {
+    padding: 6px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .search-button {
+    padding: 6px 12px;
+    font-size: 16px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    
+  }
+
+  .search-button:hover {
+    background-color: var(--hover-bg);
+  }
+
+  /* Hamburger default (hidden on desktop) */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .hamburger div {
+    width: 30px;
+    height: 4px;
+    background: #fff;
+    border-radius: 2px;
+  }
+
+  /* Mobile Responsive Nav */
+  @media (max-width: 768px) {
+    .nav-container {
+      position: relative;
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 48px;
+      left: 16px;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #444;
+      border-radius: 8px;
+      padding: 12px;
+      min-width: 160px;
+      z-index: 9;
+    }
+
+    .nav-links.active {
+      display: flex;
+    }
+
+    .hamburger {
+      display: flex;
+      margin-right: auto;
+    }
+
+    .search-form {
+      width: 100%;
+      justify-content: center;
+      margin-top: 10px;
+      padding-left: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      max-width: 60%;
+    }
+
+    .search-button {
+      white-space: nowrap;
+    }
+  }
+
+
+
+
+  /* Books */
+  .book-container {
+    display: flex;
+    gap: 50px;
+    padding: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 50px;
+  }
+  
+  /* Book border */
+  .book {
+    display: flex;
+    flex: 1 1 500px;
+    max-width: 700px;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    background-color: var(--card-bg);
+  }
+  
+  /* Images for books */
+  .book-image {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  /* Hover for images */
+  .book-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    filter: brightness(1.05);
+  }
+  
+  /* Description of books */
+  .book-description {
+    flex: 1;
+    color: var(--text-color);
+  }
+  
+  .book-description h2 {
+    margin-top: 0;
+  }
+  
+  /* Buy buttons */
+  .btns {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+  }
+  
+  .btns:hover {
+    background-color: cornflowerblue;
+    color: black;
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .book-container {
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .book {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    .book-description {
+      text-align: center;
+    }
+  }
+
+
+
+
+  /* Checkout Page */
+  .bookDetails{
+    margin-top: 20px;
+  }
+
+  .accepted-cards {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .accepted-cards p {
+    margin: 0;
+    font-weight: bold;
+  }
+
+  .card-logo {
+    height: 50px;
+    object-fit: contain;
+  }
+
+  .payment-page-layout {
+    display: flex;
+    gap: 100px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 50px 20px;
+    flex-wrap: nowrap; /* so it stacks on mobile */
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .book-details, .payment-section {
+    flex: 1;                  /* both sections share available space */
+    min-width: 300px;
+  }
+  
+  /* limit widths to prevent things stretching too wide */
+  .book-details, .payment-section {
+    max-width: 400px;
+  }
+  
+  /* Mobile responsive stack */
+  @media (max-width: 768px) {
+    .payment-page-layout {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  /* Payment section */
+  .payment-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    background-color: var(--card-bg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  .payment-container h2 {
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .payment-message {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 1rem;
+    padding: 0.75rem;
+    background-color: #f8f8f8;
+    border-left: 4px solid #0077cc;
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+  }
+  
+  /* Payment form */
+  .payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .payment-form label {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .payment-form input {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  .payment-form input:focus {
+    outline: none;
+    border-color: cornflowerblue;
+    box-shadow: 0 0 5px rgba(100,149,237,0.5);
+  }
+  
+  .payment-form .btns {
+    margin-top: 10px;
+  }
+
+  .payment-form label {
+    color: var(--text-color);
+  }
+
+  /* expiry date */
+  .expiry-select {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .expiry-select select {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    flex: 1;
+  }
+  
+  .expiry-select select:focus {
+    outline: none;
+    border-color: cornflowerblue;
+    box-shadow: 0 0 5px rgba(100,149,237,0.5);
+  }
+
+
+
+
+  /* Confirmation Page */
+  .confirmation-container {
+    text-align: center;
+    margin: 40px;
+    background-color: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    color: #2d6a4f;
+  }
+
+  .confirmation-message p {
+    font-size: 18px;
+    margin-top: 20px;
+    color: var(--text-color);
+  }
+
+  .order-details {
+    margin-top: 40px;
+    text-align: left;
+    display: inline-block;
+    background-color: var(--bg-color);
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Order info */
+  .detail {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .detail strong {
+    font-weight: bold;
+    color: #2d6a4f;
+  }
+  
+  #cardNumberDisplay {
+    font-family: monospace;
+    letter-spacing: 2px;
+  }
+
+  .back-button .btn {
+    display: inline-block;
+    background-color: #2d6a4f;
+    color: var(--text-color);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .back-button .btn:hover {
+    background-color: #f4a261;
+  }
+
+  @media (max-width: 768px) {
+    .payment-page-layout {
+      flex-direction: column;
+      gap: 50px;
+      align-items: center;
+    }
+  }
+
+  /* About us page */
+  .bookhaven-about-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+  }
+
+  /* Headings */
+  .bookhaven-heading {
+    font-size: 2.5rem;
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+  }
+
+  .bookhaven-subheading {
+    font-size: 1.75rem;
+    color: var(--text-color);
+    margin-top: 2rem;
+    border-bottom: 2px solid #d4cfc2;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Paragraphs */
+  .bookhaven-text {
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  /* Brand accent */
+  .bookhaven-brand {
+    color: var(--brand-color);
+    font-weight: bold;
+  }
+
+  /* Contact Us Page */
+  .bookhaven-contact-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+  }
+
+  /* Form Styles */
+  .bookhaven-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Email label */
+  .bookhaven-label {
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 0.25rem;
+  }
+
+  /* User Input */
+  .bookhaven-input,
+  .bookhaven-textarea {
+    padding: 0.75rem;
+    border: 1px solid #d4cfc2;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    background-color: #fefcf7;
+  }
+
+  .bookhaven-input:focus,
+  .bookhaven-textarea:focus {
+    outline: none;
+    border-color: #7a4e2e;
+    background-color: #fffaf3;
+  }
+
+  /* Link Styling */
+  .bookhaven-link {
+    color: #7a4e2e;
+    text-decoration: none;
+  }
+
+  .bookhaven-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Contact Us message button */
+  .message-button{
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+  }
+
+  .message-button:hover {
+    background-color: orange;
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 600px) {
+    body {
+      padding: 1rem;
+      padding-top: 200px;
+    }
+
+    .bookhaven-contact-wrapper,
+    .bookhaven-about-wrapper {
+      padding: 1.5rem;
+    }
+
+    .bookhaven-heading {
+      font-size: 1.8rem;
+    }
+
+    .bookhaven-subheading {
+      font-size: 1.4rem;
+    }
+
+    .bookhaven-input,
+    .bookhaven-textarea {
+      font-size: 1rem;
+      padding: 0.65rem;
+    }
+
+    .bookhaven-button {
+      width: 40%;
+      padding: 0.9rem;
+      font-size: 1.05rem;
+    }
+    .contrast-button {
+      width: 40%;
+      padding: 0.9rem;
+      font-size: 1.05rem;
+    }
+    
+  }
+  /* Footer */
+  .footer{
+    width: 100%;
+    background-color: var(--header-bg);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    justify-content: center;
+    color: white;
+    font-size: 3rem;
+  }
+
+  /* Colour contrast */
+  .high-contrast {
+    --bg-color: #a6a6a6;
+    --text-color: #FFFFFF;
+    --header-bg:#0000ff;
+    --nav-bg: #000000;
+    --link-color: #FFD700;
+    --link-hover: #FFA500;
+    --button-bg: #FFD700;
+    --button-text: #000000;
+    --hover-bg: #FFA500;
+    --card-bg: #111111;
+    --brand-color: #FFD700;
+  }

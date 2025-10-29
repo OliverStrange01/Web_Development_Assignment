@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="logo-container">
+      <img src="images/Logo.png" class="logo" alt="Logo"></img>
+      <span class="logo-text">BookHaven</span>
+    </div>
+  <nav class="navbar">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="aboutUs.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+  
+  
+  <div class="payment-page-layout">
+    <div id="bookDetails" class="bookDetails"></div>
+    <div class="payment-section">
+      <div class="payment-message">Please enter your payment details if you would like to buy this book</div>
+      <div class="payment-container">
+        <h2>Payment Details</h2>
+        <div class="accepted-cards">
+          <p>Cards accepted:</p>
+          <img src="images/ma_symbol_opt_73_3x.png" alt="Mastercard Accepted" class="card-logo">
+        </div>
+        <form id="paymentForm" class="payment-form">
+          <label for="cardNumber">Card Number</label>
+          <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+      
+          <label for="expiryMonth">Expiry Date</label>
+          <div class="expiry-select">
+            <select id="expMonth" required>
+              <option value="">Month</option>
+              <option value="01">01</option>
+              <option value="02">02</option>
+              <option value="03">03</option>
+              <option value="04">04</option>
+              <option value="05">05</option>
+              <option value="06">06</option>
+              <option value="07">07</option>
+              <option value="08">08</option>
+              <option value="09">09</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+      
+            <select id="expYear" required>
+              <option value="">Year</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+      
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" placeholder="123" required>
+      
+          <button type="submit" class="btns">Continue</button>
+          <div id="errorMessages" style="color: red; margin-top: 10px;"></div>
+        </form>
+        
+    </div>
+  
+  </div>
+  
+  </div>
+  <button id="contrastToggle" class="bookhaven-button" style="margin-left: 16px;">
+    Enable High Contrast
+  </button>
+
+  <script src="Javascript/paymentValidation.js"></script>
+  <script src="Javascript/checkout.js" defer></script>
+  
+</body>
+</html>

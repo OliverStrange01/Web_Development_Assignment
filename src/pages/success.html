@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="logo-container">
+      <img src="images/Logo.png" class="logo" alt="Logo"></img>
+      <span class="logo-text">BookHaven</span>
+    </div>
+    <nav class="navbar">
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="aboutUs.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+
+    <div class="confirmation-container">
+        <h1>Payment Successful</h1>
+        <div class="confirmation-message">
+            <p>Thank you for your purchase!</p>
+            <p>Your payment has been successfully processed.</p>
+        </div>
+
+        <div class="order-details">
+            <div class="detail">
+                <strong>Payment Type:</strong> <span id="cardTypeDisplay">MasterCard</span>
+            </div>
+            <div class="detail">
+                <strong>Order Date:</strong> <span id="orderDateDisplay"></span>
+            </div>
+            <div class="detail">
+                <strong>Book Bought:</strong> <span id="bookDetails"></span>
+            </div>
+            <div class="detail">
+                <strong>Card Number:</strong> <span id="cardNumberDisplay">**** **** **** 3456</span>
+            </div>
+        </div>
+
+        <div class="back-button">
+            <a href="index.html" class="btn">Back to Home</a>
+        </div>
+    </div>
+
+    <button id="contrastToggle" class="bookhaven-button" style="margin-left: 16px;">
+      Enable High Contrast
+    </button>
+
+    <script src="Javascript/success.js"></script>
+    <script src="Javascript/index.js"></script>
+</body>
+</html>

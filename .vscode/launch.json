@@ -8,8 +8,8 @@
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open index.html",
-            "file": "c:\\Users\\Hoodini\\Documents\\Web_Development_Assignment\\src\\pages\\index.html"
+            "name": "Open Website",
+            "file": "${workspaceFolder}/index.html"
         }
     ]
 }
